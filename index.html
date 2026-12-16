@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For You ♥</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--bg:#fde4ee;--ink:#8b1d4a;--card:#fff;--pink:#ff6f9f;--shadow:rgba(200,60,110,.25);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#3a1b2b;--ink:#ffc9de;--card:#4d2a3c;--shadow:rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg:#3a1b2b;--ink:#ffc9de;--card:#4d2a3c;--shadow:rgba(0,0,0,.4)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'Fredoka','Segoe UI',system-ui,sans-serif;overflow-x:hidden}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.fh{position:absolute;bottom:-40px;animation:rise linear forwards;opacity:.7}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+.scr{display:none;min-height:100%;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px 16px;text-align:center;position:relative}
+.scr.on{display:flex;animation:pop .45s ease}
+@keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+h1{font-size:clamp(26px,7vw,40px);margin:0}
+.script{font-family:'Playfair Display',Georgia,serif;font-style:italic}
+.btn{font:700 22px 'Fredoka',sans-serif;color:#fff;border:0;border-radius:14px;padding:12px 34px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.18),0 8px 18px var(--shadow);transition:transform .15s}
+.btn:active{transform:translateY(3px)}
+.yes{background:#4fbf86;position:relative;z-index:2;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}.no{background:#e0455c}
+.disc{width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,#ff8fb3 0 24%,#2a1a20 25% 60%,#3d2a33 61%);color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 10px 26px var(--shadow)}
+.disc.spin{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}.go{background:var(--pink)}
+.row{display:flex;gap:28px;align-items:center;justify-content:center;min-height:70px;flex-wrap:wrap}
+#noBtn{position:relative;transition:transform .25s,left .3s,top .3s}
+.cat{width:min(220px,55vw);height:auto;animation:float 2.6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(2deg)}}
+.blink{animation:blink 4s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.heart{animation:beat 1s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes beat{50%{transform:scale(1.18)}}
+.gifts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.gift{width:min(28vw,120px);aspect-ratio:1;border:0;border-radius:16px;background:#ffb3cd;font:700 15px 'Fredoka',sans-serif;color:#7a2548;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 6px 14px var(--shadow);animation:wob 2.4s ease-in-out infinite}
+.gift:nth-child(2){animation-delay:.3s}.gift:nth-child(3){animation-delay:.6s}
+.gift span{font-size:44px;line-height:1}
+@keyframes wob{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-4px)}}
+.polas{position:relative;width:min(92vw,560px);height:340px}
+.pol{position:absolute;width:150px;background:#fff;padding:8px 8px 22px;box-shadow:0 6px 16px var(--shadow);color:#7a2548;font:italic 600 11px 'Playfair Display',serif}
+.pol svg,.pol img{width:100%;height:100px;object-fit:cover;display:block}
+.paper{background:#fff;color:#2a1a20;border-radius:14px;max-width:640px;padding:24px 22px;text-align:left;box-shadow:0 10px 30px var(--shadow);position:relative;z-index:1;font:italic 600 15px/1.8 'Playfair Display',Georgia,serif}
+.paper .to{font-size:26px;display:block;margin-bottom:6px}
+.paper .sig{display:block;text-align:right;font-size:22px;margin-top:8px}
+.lip{position:absolute;font-size:46px;opacity:.85;pointer-events:none}
+#qrbox{background:#fff;padding:16px;border-radius:16px;box-shadow:0 8px 24px var(--shadow);display:inline-block}
+#qrbox img,#qrbox canvas{display:block}
+small{opacity:.8;max-width:320px}
+</style>
+</head>
+<body>
+<div id="fx"></div>
+
+<!-- 1. Question -->
+<section class="scr on" id="s-ask">
+  <div class="cat-slot" data-mood="happy"></div>
+  <h1 id="q"></h1>
+  <div class="row">
+    <button class="btn yes" id="yesBtn">YES</button>
+    <button class="btn no" id="noBtn">NO</button>
+  </div>
+</section>
+
+<!-- 2. Yes -> gifts -->
+<section class="scr" id="s-yes">
+  <h1 id="yesTitle"></h1>
+  <div class="cat-slot" data-mood="love"></div>
+  <div class="gifts">
+    <button class="gift" data-go="s-mem"><span>🎁</span>GIFT 1</button>
+    <button class="gift" data-go="s-music"><span>🎁</span>GIFT 2</button>
+    <button class="gift" data-go="s-letter"><span>🎁</span>GIFT 3</button>
+  </div>
+</section>
+
+<!-- Gift 1: letter -->
+<section class="scr" id="s-letter">
+  <div id="lips"></div>
+  <div class="paper"><span class="to" id="lTo"></span><div id="lBody"></div><span class="sig" id="lSig"></span></div>
+  <button class="btn go" data-go="s-yes" style="position:relative;z-index:1">Go back</button>
+</section>
+
+<!-- Gift 2: memories -->
+<section class="scr" id="s-mem">
+  <div class="polas" id="polas"></div>
+  <h1 class="script" style="font-size:30px">Captured memories</h1>
+  <button class="btn go" data-go="s-yes">Go back</button>
+</section>
+
+<!-- Gift 2: music -->
+<section class="scr" id="s-music">
+  <div class="disc" id="disc">♥</div>
+  <h1 id="sTxt"></h1>
+  <a class="btn" id="songLink" target="_blank" rel="noopener" style="display:none;background:#1db954;text-decoration:none">🎵 Open our song</a>
+  <button class="btn" id="playBtn" style="background:#4fbf86">▶ Play</button>
+  <button class="btn go" data-go="s-yes">Go back</button>
+</section>
+
+<!-- QR generator (open this page's link + #qr) -->
+<section class="scr" id="s-qr">
+  <h1>Your QR code ♥</h1>
+  <div id="qrbox"></div>
+  <small>Take a screenshot or print it. Scanning it opens the love page.</small>
+</section>
+
+<script>
+/* ====== EDIT HERE ====== */
+const CFG = {
+  question: "Do you love me? ♥",
+  yesTitle: "I knew you’d say yes ♥",
+  noTexts: ["NO", "Are you sure?", "Think again!", "Pretty please?", "Nope, can’t click me!"],
+  letterTo: "Dear Love",
+  letter: [
+    "Today is all about you, and I just want you to know how grateful I am to have you in my life. From the moment you came into my world, everything felt warmer, kinder, and more meaningful.",
+    "Being with you feels like home. In the quiet moments and the loud ones, in laughter and in silence, I find comfort in you.",
+    "And no matter what life brings our way, I know one thing will always stay the same: the way my heart feels when I’m with you. You are not just part of my life… you are the best part of it."
+  ],
+  signature: "Forever yours",
+  songTitle: "Our little song ♥",
+  songUrl: "", /* paste a Spotify / YouTube / any music link here, e.g. "https://open.spotify.com/track/..." */
+  audio: "", /* optional: your own song as data:audio/mpeg;base64,... (empty = built-in music-box melody) */
+  captions: ["memories with you", "us, in frames", "my favorite day", "always you", "us again"],
+  photos: [] /* optional: data:image/jpeg;base64,... strings to replace the placeholders */
+};
+/* ======================= */
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+function catSVG(mood) {
+  const love = mood === 'love';
+  return `<svg class="cat" viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg">
+  <path d="M40 70 L52 18 L92 48 Z M160 70 L148 18 L108 48 Z" fill="#fff" stroke="#3a2a2a" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="95" rx="68" ry="58" fill="#fff" stroke="#3a2a2a" stroke-width="4"/>
+  <ellipse cx="62" cy="105" rx="13" ry="9" fill="#ff9db9" opacity=".8"/>
+  <ellipse cx="138" cy="105" rx="13" ry="9" fill="#ff9db9" opacity=".8"/>
+  <g class="blink"><ellipse cx="72" cy="88" rx="8" ry="10" fill="#2a2a2a"/><ellipse cx="128" cy="88" rx="8" ry="10" fill="#2a2a2a"/></g>
+  ${love
+    ? `<path d="M90 108 Q100 120 110 108" fill="none" stroke="#3a2a2a" stroke-width="4" stroke-linecap="round"/>`
+    : `<path d="M88 106 Q100 130 112 106 Z" fill="#ff7a9c" stroke="#3a2a2a" stroke-width="4" stroke-linejoin="round"/>`}
+  ${love ? `<path class="heart" d="M150 150 C120 125 135 100 150 118 C165 100 180 125 150 150Z" fill="#ff6f8f" stroke="#c23a5c" stroke-width="3"/>` : ''}
+</svg>`;
+}
+
+function show(id) {
+  if (id !== 's-music') stopMusic();
+  $$('.scr').forEach(s => s.classList.toggle('on', s.id === id));
+  window.scrollTo(0, 0);
+}
+
+function init() {
+  $$('.cat-slot').forEach(el => el.innerHTML = catSVG(el.dataset.mood));
+  $('#q').textContent = CFG.question;
+  $('#yesTitle').textContent = CFG.yesTitle;
+  $('#sTxt').textContent = CFG.songTitle;
+  if (CFG.songUrl && !ytId(CFG.songUrl) && !audioSrc()) {
+    const a = $('#songLink');
+    a.href = CFG.songUrl;
+    a.style.display = '';
+    a.onclick = () => $('#disc').classList.add('spin');
+    $('#playBtn').style.display = 'none';
+  }
+  $('#lTo').textContent = CFG.letterTo;
+  $('#lBody').innerHTML = CFG.letter.map(p => `<p style="margin:0 0 10px">${p}</p>`).join('');
+  $('#lSig').textContent = CFG.signature;
+
+  // lips decoration
+  $('#lips').innerHTML = Array.from({length: 10}, () =>
+    `<span class="lip" style="left:${Math.random()*90}%;top:${Math.random()*90}%;transform:rotate(${Math.random()*80-40}deg)">💋</span>`).join('');
+
+  // polaroids
+  const spots = [[2,2,-8],[34,0,3],[62,4,7],[0,48,5],[58,50,-5]];
+  const ph = `<svg viewBox="0 0 150 100"><rect width="150" height="100" fill="#bfe3f7"/><ellipse cx="45" cy="30" rx="16" ry="8" fill="#fff"/><path d="M0 100 V65 Q40 40 80 62 T150 55 V100Z" fill="#6aa34a"/></svg>`;
+  $('#polas').innerHTML = spots.map(([x, y, r], i) => {
+    const img = CFG.photos[i] ? `<img src="${CFG.photos[i]}" alt="">` : ph;
+    return `<div class="pol" style="left:${x}%;top:${y}%;transform:rotate(${r}deg)">${img}<div style="margin-top:6px">${CFG.captions[i] || ''}</div></div>`;
+  }).join('');
+
+  // navigation
+  $('#yesBtn').onclick = () => { show('s-yes'); burst(); };
+  $('#playBtn').onclick = toggleMusic;
+  $$('[data-go]').forEach(b => b.onclick = () => {
+    show(b.dataset.go);
+    burst();
+    if (b.dataset.go === 's-music') autoPlay();
+  });
+
+  // NO button runs away
+  const no = $('#noBtn'), yes = $('#yesBtn');
+  let tries = 0, scale = 1, base = null;
+  const placeNo = () => {
+    if (!base) {
+      base = yes.getBoundingClientRect();
+      const sp = document.createElement('span');
+      sp.style.cssText = `display:inline-block;width:${no.offsetWidth}px;height:${no.offsetHeight}px`;
+      no.after(sp);
+    }
+    const w = base.width * scale, h = base.height * scale, cx = base.left + base.width / 2, cy = base.top + base.height / 2;
+    const L = cx - w / 2 - 14, R = cx + w / 2 + 14, T = cy - h / 2 - 14, B = cy + h / 2 + 14;
+    const nw = no.offsetWidth, nh = no.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
+    let x = 8, y = 8;
+    for (let i = 0; i < 80; i++) {
+      x = 8 + Math.random() * Math.max(vw - nw - 16, 1);
+      y = 8 + Math.random() * Math.max(vh - nh - 16, 1);
+      if (x + nw < L || x > R || y + nh < T || y > B) break;
+    }
+    no.style.position = 'fixed';
+    no.style.left = x + 'px';
+    no.style.top = y + 'px';
+    no.style.zIndex = 5;
+    no.style.transform = `rotate(${(Math.random() - .5) * 30}deg)`;
+  };
+  const dodge = e => {
+    e.preventDefault();
+    tries++;
+    no.textContent = CFG.noTexts[Math.min(tries, CFG.noTexts.length - 1)];
+    const maxS = Math.min(7, (window.innerWidth * .8) / yes.offsetWidth);
+    scale = Math.min(scale + .7, maxS);
+    yes.style.transform = `scale(${scale})`;
+    placeNo();
+    yes.style.transform = `scale(${scale})`;
+  };
+  no.addEventListener('pointerenter', dodge);
+  no.addEventListener('touchstart', dodge, {passive: false});
+  no.addEventListener('click', dodge);
+
+  setInterval(() => spawn('💗'), 900);
+  route();
+}
+
+/* ---- music ---- */
+const MEL = [523.25,659.25,783.99,659.25,698.46,880,698.46,587.33,659.25,783.99,1046.5,783.99,698.46,659.25,587.33,523.25];
+let actx, timer, audioEl, playing = false;
+function tone(f) {
+  const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+  o.type = 'triangle'; o.frequency.value = f;
+  g.gain.setValueAtTime(.0001, t);
+  g.gain.exponentialRampToValueAtTime(.25, t + .02);
+  g.gain.exponentialRampToValueAtTime(.0001, t + .9);
+  o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + 1);
+}
+function startMusic() {
+  try {
+    const id = ytId(CFG.songUrl), src = audioSrc();
+    if (id && !src) {
+      yt = document.createElement('iframe');
+      yt.allow = 'autoplay';
+      yt.style.cssText = 'position:fixed;left:0;bottom:0;width:2px;height:2px;border:0;opacity:.01;pointer-events:none';
+      yt.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&loop=1&playlist=${id}&playsinline=1`;
+      document.body.appendChild(yt);
+    } else if (src) {
+      audioEl = audioEl || Object.assign(new Audio(src), {loop: true});
+      audioEl.play();
+    } else {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      actx.resume();
+      let i = 0;
+      tone(MEL[i++]);
+      timer = setInterval(() => tone(MEL[i++ % MEL.length]), 420);
+    }
+    playing = true;
+  } catch (e) { playing = false; }
+  syncMusicUI();
+}
+function stopMusic() {
+  clearInterval(timer);
+  if (yt) { yt.remove(); yt = null; }
+  if (audioEl) audioEl.pause();
+  playing = false;
+  syncMusicUI();
+}
+function toggleMusic() { playing ? stopMusic() : startMusic(); }
+function syncMusicUI() {
+  const d = $('#disc'), b = $('#playBtn');
+  if (d) d.classList.toggle('spin', playing);
+  if (b) b.textContent = playing ? '❚❚ Pause' : '▶ Play';
+}
+
+let yt = null;
+function ytId(u) {
+  const m = (u || '').match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/);
+  return m ? m[1] : null;
+}
+function audioSrc() {
+  if (CFG.audio) return CFG.audio;
+  return /\.(mp3|m4a|ogg|wav)(\?|$)/i.test(CFG.songUrl || '') ? CFG.songUrl : '';
+}
+function autoPlay() {
+  if (playing) return;
+  if (CFG.songUrl && !ytId(CFG.songUrl) && !audioSrc()) return; // unsupported link: use the button
+  startMusic();
+}
+
+function spawn(ch) {
+  const h = document.createElement('div');
+  h.className = 'fh';
+  h.textContent = ch;
+  h.style.left = Math.random() * 100 + '%';
+  h.style.fontSize = 14 + Math.random() * 22 + 'px';
+  h.style.animationDuration = 5 + Math.random() * 4 + 's';
+  $('#fx').appendChild(h);
+  setTimeout(() => h.remove(), 9500);
+}
+function burst() { for (let i = 0; i < 14; i++) setTimeout(() => spawn(['💖','✨','💗','🌸'][i % 4]), i * 40); }
+
+function route() {
+  if (location.hash === '#qr') {
+    show('s-qr');
+    const box = $('#qrbox');
+    box.innerHTML = '';
+    const url = location.href.split('#')[0];
+    try {
+      new QRCode(box, {text: url, width: 260, height: 260, colorDark: '#c2185b', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.H});
+    } catch (e) { box.textContent = url; }
+  } else if ($('#s-qr').classList.contains('on')) {
+    show('s-ask');
+  }
+}
+window.addEventListener('hashchange', route);
+init();
+</script>
+</body>
+</html>
