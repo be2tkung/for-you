@@ -95,6 +95,10 @@ html.galaxy .gift{background:rgba(70,25,120,.55);color:#f6e6ff;border:1px solid 
 html.galaxy .trk{border:1px solid #8a4bd6}
 html.galaxy .paper{background:rgba(28,10,55,.84);color:#f3e3ff;border:1px solid #c77dff;box-shadow:0 0 26px rgba(199,125,255,.5)}
 html.galaxy .pol{box-shadow:0 0 18px rgba(199,125,255,.6)}
+
+/* ซ่อนแมวและคำถามเฉพาะรอบแรก (ก่อนกด GIFT 4) */
+html:not(.r2) #s-ask .cat-slot,
+html:not(.r2) #s-ask #q{display:none}
 </style>
 </head>
 <body>
@@ -102,7 +106,6 @@ html.galaxy .pol{box-shadow:0 0 18px rgba(199,125,255,.6)}
 <div id="fx"></div>
 <button class="btn playb mini" id="fab" style="background:#4fbf86">▶ Play</button>
 
-<!-- 1. Question -->
 <!-- 0. Intro: press and hold the heart ("charging love") -->
 <section class="scr on" id="s-intro">
   <div class="glass">
@@ -117,6 +120,7 @@ html.galaxy .pol{box-shadow:0 0 18px rgba(199,125,255,.6)}
   </div>
 </section>
 
+<!-- 1. Question (used in GIFT 4 / round 2) -->
 <section class="scr" id="s-ask">
   <div class="cat-slot" data-mood="happy"></div>
   <h1 id="q"></h1>
@@ -126,7 +130,7 @@ html.galaxy .pol{box-shadow:0 0 18px rgba(199,125,255,.6)}
   </div>
 </section>
 
-<!-- 2. Yes -> gifts -->
+<!-- 2. Gifts -->
 <section class="scr" id="s-yes">
   <h1 id="yesTitle"></h1>
   <div class="cat-slot" data-mood="love"></div>
@@ -171,7 +175,7 @@ html.galaxy .pol{box-shadow:0 0 18px rgba(199,125,255,.6)}
   <div class="disc" id="disc">♥</div>
   <h1 id="sTxt"></h1>
   <div id="plist"></div>
-  <a class="btn" id="songLink" target="_blank" rel="noopener" style="display:none;background:#1db954;text-decoration:none">🎵 Open our song</a>
+  <a class="btn" id="songLink" target="_blank" rel="noopener" style="display:none;background:#1db954;text-decoration:none">🎵 Open this song on YouTube</a>
   <button class="btn playb" id="playBtn" style="background:#4fbf86">▶ Play</button>
   <button class="btn go" data-go="s-yes">Go back</button>
 </section>
@@ -196,10 +200,10 @@ html.galaxy .pol{box-shadow:0 0 18px rgba(199,125,255,.6)}
 <script>
 /* ====== EDIT HERE ====== */
 const CFG = {
-  introTitle: "BEST💖NUMNIM", /* text on the first glass card */
+  introTitle: "BEST💖NUMNIM",
   introHint: "HOLD THE HEART",
-  theme: "galaxy", /* "galaxy" = dark neon galaxy look like the reference clip, "pink" = the original pink look */
-  question: "Do you love me? ♥",
+  theme: "galaxy", /* "galaxy" | "pink" */
+  question: "เป็นเเฟนกันน๊าา ♥",
   yesTitle: "I knew you’d say yes ♥",
   noTexts: ["NO", "Are you sure?", "Think again!", "Pretty please?", "Nope, can’t click me!"],
   letterTo: "Dear NUMNIM💖",
@@ -210,19 +214,21 @@ const CFG = {
   ],
   signature: "Forever yours",
   songTitle: "จะรักจนนิรันดร์ ♥",
-  songUrl: "จะรักจนนิรันดร์ tAH AND FRIENDS.Official MV.mp3", /* paste a Spotify / YouTube / any music link here, e.g. "https://open.spotify.com/track/..." */
-  songs: [ /* GIFT 2: up to 3 more songs (YouTube link or .mp3 link). Leave url empty to hide a slot */
-    {title: "ชีวิตคืออะไร", url: "ชีวิตคืออะไร THE TOYS Winter Is Coming M V (1).mp3"},
-    {title: "BIRDS OF A FEATHER", url: "แปลไทย Thai Sub Billie Eilish BIRDS OF A FEATHER.mp3"},
-    {title: "Song 4", url: ".mp3"}
+  songUrl: "https://www.youtube.com/watch?v=ZwsJQYUNzFE",
+  songStart: 0,
+  songs: [
+    {title: "ชีวิตคืออะไร", url: "https://www.youtube.com/watch?v=CViaEbGKVqw", start: 0},
+    {title: "BIRDS OF A FEATHER", url: "https://www.youtube.com/watch?v=V9PVRfjEBTI", start: 0},
+    {title: "รักรักรักรักรักรักรัก", url: "https://www.youtube.com/watch?v=vsOP2UTZakQ", start: 0}
   ],
-  song4Title: "Our song ♥",
-  song4Url: "THAISUB BOLBBALGAN4 볼빨간사춘기 Some 썸 탈거야 ซับดาว.mp3", /* song for the GIFT 4 round (first page again + last page): YouTube link or .mp3 link. Empty = built-in music-box melody */
-  song4Audio: "", /* optional: data:audio/mpeg;base64,... */
-  audio: "", /* optional: your own song as data:audio/mpeg;base64,... (empty = built-in music-box melody) */
+  song4Title: "BEST💖NUMNIM ",
+  song4Url: "https://www.youtube.com/watch?v=hZmoMyFXDoI",
+  song4Start: 0,
+  song4Audio: "",
+  audio: "",
   captions: ["memories with you", "us, in frames", "my favorite day", "always you", "us again"],
-  videos: [], /* final page only (after GIFT 4 + YES): ONE video file name, e.g. ["v1.mp4"] (upload it next to index.html). Empty = placeholder frame */
-  photos: ["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg"] /* optional: data:image/jpeg;base64,... strings to replace the placeholders */
+  videos: ["456.mp4"],
+  photos: ["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg"]
 };
 /* ======================= */
 
@@ -316,7 +322,7 @@ function initIntro() {
   $('#introTitle').textContent = CFG.introTitle;
   tx.textContent = CFG.introHint;
   let start = 0, raf = 0, full = false, gone = false, timer = 0;
-  const go = () => { if (gone) return; gone = true; clearTimeout(timer); burst(); autoPlay(); show('s-ask'); };
+  const go = () => { if (gone) return; gone = true; clearTimeout(timer); burst(); autoPlay(); show('s-yes'); };
   const step = now => {
     const p = Math.min((now - start) / 1600, 1);
     pr.style.strokeDashoffset = 100 - p * 100;
@@ -336,6 +342,16 @@ function initIntro() {
   hh.addEventListener('contextmenu', e => e.preventDefault());
 }
 
+function updateSongLink(url) {
+  const a = $('#songLink');
+  if (url && ytId(url)) {
+    a.href = url;
+    a.style.display = '';
+  } else {
+    a.style.display = 'none';
+  }
+}
+
 function init() {
   initIntro();
   if (CFG.theme === 'galaxy') { document.documentElement.classList.add('galaxy'); initGalaxy(); }
@@ -345,23 +361,15 @@ function init() {
   $('#yesTitle').textContent = CFG.yesTitle;
   $('#sTxt').textContent = CFG.songTitle;
   buildPlaylist();
+  updateSongLink(CFG.songUrl);
   $('#sTxt2').textContent = CFG.song4Title;
-  if (CFG.songUrl && !ytId(CFG.songUrl) && !audioSrc()) {
-    const a = $('#songLink');
-    a.href = CFG.songUrl;
-    a.style.display = '';
-    a.onclick = () => $('#disc').classList.add('spin');
-    $$('.playb').forEach(b => b.style.display = 'none');
-  }
   $('#lTo').textContent = CFG.letterTo;
   $('#lBody').innerHTML = CFG.letter.map(p => `<p style="margin:0 0 10px">${p}</p>`).join('');
   $('#lSig').textContent = CFG.signature;
 
-  // lips decoration
   $('#lips').innerHTML = Array.from({length: 10}, () =>
     `<span class="lip" style="left:${Math.random()*90}%;top:${Math.random()*90}%;transform:rotate(${Math.random()*80-40}deg)">💋</span>`).join('');
 
-  // polaroids
   const spots = [[0,0,-3],[0,0,2],[0,0,-2],[0,0,3],[0,0,-2]];
   const ph = `<svg viewBox="0 0 150 100"><rect width="150" height="100" fill="#bfe3f7"/><ellipse cx="45" cy="30" rx="16" ry="8" fill="#fff"/><path d="M0 100 V65 Q40 40 80 62 T150 55 V100Z" fill="#6aa34a"/></svg>`;
   const polHTML = spots.map(([x, y, r], i) => {
@@ -369,8 +377,7 @@ function init() {
     return `<div class="pol" data-r="${r}" style="left:${x}%;top:${y}%;transform:rotate(${r}deg)">${img}<div style="margin-top:6px">${CFG.captions[i] || ''}</div></div>`;
   }).join('');
   $('#polas').innerHTML = polHTML;
-  $('#polas2').innerHTML = polHTML;
-  { // final page only: ONE frame: video if set, else photo, else a placeholder with a play icon
+  {
     const media = CFG.videos[0]
       ? `<video src="${CFG.videos[0]}" muted loop playsinline preload="metadata" onclick="this.paused?this.play():this.pause()"></video>`
       : CFG.photos[0]
@@ -380,7 +387,6 @@ function init() {
     $('#polas2').innerHTML = solo; $('#polas2').style.height = 'auto';
   }
 
-  // tap a photo to see it big
   $('#polas').addEventListener('click', e => {
     const m = e.target.closest('img,svg');
     if (!m) return;
@@ -394,7 +400,6 @@ function init() {
     document.body.appendChild(ov);
   });
 
-  // navigation
   $('#bigHeart').addEventListener('click', revealMem);
   let round2 = false;
   $('#yesBtn').onclick = () => {
@@ -403,15 +408,17 @@ function init() {
   };
   $$('.playb').forEach(b => b.onclick = toggleMusic);
   document.addEventListener('click', e => {
-    if (e.target.closest('.playb') || location.hash === '#qr') return;
+    if (e.target.closest('.playb') || e.target.closest('.trk') || location.hash === '#qr') return;
     autoPlay();
   }, true);
   const opened = new Set();
   $$('[data-go]').forEach(b => b.onclick = () => {
-    if (b.id === 'gift4') { // back to the very first page, fresh start (round 2)
+    if (b.id === 'gift4') {
       round2 = true;
-      stopMusic(); audioEl = null;
-      TRACK = {url: CFG.song4Url, audio: CFG.song4Audio};
+      document.documentElement.classList.add('r2');
+      stopMusic();
+      TRACK = {url: CFG.song4Url, audio: CFG.song4Audio, start: CFG.song4Start || 0};
+      updateSongLink(TRACK.url);
       if (!userPaused) startMusic();
       tries = 0; scale = 1; base = null;
       yes.style.transform = '';
@@ -430,7 +437,6 @@ function init() {
     }
   });
 
-  // NO button runs away
   const no = $('#noBtn'), yes = $('#yesBtn');
   let tries = 0, scale = 1, base = null;
   const placeNo = () => {
@@ -482,6 +488,22 @@ const MELS = [
   {n: [523.25,659.25,783.99,698.46,659.25,587.33,523.25,659.25,783.99,880,783.99,659.25], t: 360}
 ];
 let actx, timer, audioEl, playing = false;
+
+function parseStartSec(url, overrideSec) {
+  if (typeof overrideSec === 'number' && overrideSec > 0) return Math.floor(overrideSec);
+  if (!url) return 0;
+  try {
+    const u = new URL(url);
+    const raw = u.searchParams.get('start') || u.searchParams.get('t') || '';
+    if (!raw) return 0;
+    if (/^\d+$/.test(raw)) return Number(raw);
+    const h = raw.match(/(\d+)h/i), m = raw.match(/(\d+)m/i), s = raw.match(/(\d+)s/i);
+    return (Number(h?.[1] || 0) * 3600) + (Number(m?.[1] || 0) * 60) + Number(s?.[1] || 0);
+  } catch {
+    return 0;
+  }
+}
+
 function tone(f) {
   if (!f) return;
   const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
@@ -491,18 +513,32 @@ function tone(f) {
   g.gain.exponentialRampToValueAtTime(.0001, t + .9);
   o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + 1);
 }
+
 function startMusic() {
+  stopMusic();
   try {
     const id = ytId(TRACK.url), src = audioSrc();
+    const startSec = parseStartSec(TRACK.url, TRACK.start);
     if (id && !src) {
       yt = document.createElement('iframe');
-      yt.allow = 'autoplay';
+      yt.allow = 'autoplay; encrypted-media';
       yt.style.cssText = 'position:fixed;left:0;bottom:0;width:2px;height:2px;border:0;opacity:.01;pointer-events:none';
-      yt.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&loop=1&playlist=${id}&playsinline=1`;
+      const q = new URLSearchParams({
+        autoplay: '1',
+        loop: '1',
+        playlist: id,
+        playsinline: '1'
+      });
+      if (startSec > 0) q.set('start', String(startSec));
+      yt.src = `https://www.youtube-nocookie.com/embed/${id}?${q.toString()}`;
       document.body.appendChild(yt);
     } else if (src) {
-      audioEl = audioEl || Object.assign(new Audio(src), {loop: true});
-      audioEl.play();
+      audioEl = new Audio(src);
+      audioEl.loop = true;
+      audioEl.addEventListener('loadedmetadata', () => {
+        if (startSec > 0 && startSec < audioEl.duration) audioEl.currentTime = startSec;
+      }, {once: true});
+      audioEl.play().catch(() => {});
     } else {
       actx = actx || new (window.AudioContext || window.webkitAudioContext)();
       actx.resume();
@@ -515,22 +551,24 @@ function startMusic() {
   } catch (e) { playing = false; }
   syncMusicUI();
 }
+
 function stopMusic() {
-  clearInterval(timer);
+  clearInterval(timer); timer = null;
   if (yt) { yt.remove(); yt = null; }
-  if (audioEl) audioEl.pause();
+  if (audioEl) { audioEl.pause(); audioEl.src = ''; audioEl = null; }
   playing = false;
   syncMusicUI();
 }
+
 function isPlayable(t) { return !!(t.audio || t.mel !== undefined || ytId(t.url) || /\.(mp3|m4a|ogg|wav)(\?|$)/i.test(t.url || '')); }
 let curTrack = 0;
 function playlist() {
   const names = ['Music box', 'Lullaby', 'Sweet waltz'];
-  const list = [{title: CFG.songTitle, url: CFG.songUrl, audio: CFG.audio}];
+  const list = [{title: CFG.songTitle, url: CFG.songUrl, audio: CFG.audio, start: CFG.songStart || 0}];
   for (let i = 0; i < 3; i++) {
     const x = (CFG.songs || [])[i] || {};
     if (x.url || x.audio) list.push(x);
-    else list.push({title: (x.title && !/^Song \d$/.test(x.title)) ? x.title : names[i], url: '', audio: '', mel: i});
+    else list.push({title: (x.title && !/^Song \d$/.test(x.title)) ? x.title : names[i], url: '', audio: '', mel: i, start: 0});
   }
   return list;
 }
@@ -549,10 +587,10 @@ function buildPlaylist() {
 function selectTrack(i) {
   const t = playlist()[i];
   if (!t) return;
-  if (!isPlayable(t)) { window.open(t.url, '_blank', 'noopener'); return; } // e.g. Spotify: cannot play inside the page
+  if (!isPlayable(t)) { window.open(t.url, '_blank', 'noopener'); return; }
   curTrack = i;
-  stopMusic(); audioEl = null;
-  TRACK = {url: t.url, audio: t.audio, mel: t.mel};
+  TRACK = {url: t.url || '', audio: t.audio || '', mel: t.mel, start: t.start || 0};
+  updateSongLink(TRACK.url);
   userPaused = false;
   startMusic();
   $('#sTxt').textContent = t.title || '';
@@ -568,7 +606,7 @@ function syncMusicUI() {
 }
 
 let yt = null;
-let TRACK = {url: CFG.songUrl, audio: CFG.audio};
+let TRACK = {url: CFG.songUrl, audio: CFG.audio, start: CFG.songStart || 0};
 let userPaused = false;
 function ytId(u) {
   const m = (u || '').match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/);
@@ -580,7 +618,7 @@ function audioSrc() {
 }
 function autoPlay() {
   if (playing || userPaused) return;
-  if (TRACK.url && !ytId(TRACK.url) && !audioSrc()) return; // unsupported link: use the button
+  if (TRACK.url && !ytId(TRACK.url) && !audioSrc()) return;
   startMusic();
 }
 
@@ -606,7 +644,7 @@ function route() {
       new QRCode(box, {text: url, width: 260, height: 260, colorDark: '#c2185b', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.H});
     } catch (e) { box.textContent = url; }
   } else if ($('#s-qr').classList.contains('on')) {
-    show('s-ask');
+    show('s-intro');
   }
 }
 window.addEventListener('hashchange', route);
