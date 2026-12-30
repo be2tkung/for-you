@@ -39,12 +39,30 @@ h1{font-size:clamp(26px,7vw,40px);margin:0}
 @keyframes beat{50%{transform:scale(1.18)}}
 .gifts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .gift{width:min(28vw,120px);aspect-ratio:1;border:0;border-radius:16px;background:#ffb3cd;font:700 15px 'Fredoka',sans-serif;color:#7a2548;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 6px 14px var(--shadow);animation:wob 2.4s ease-in-out infinite}
-.gift:nth-child(2){animation-delay:.3s}.gift:nth-child(3){animation-delay:.6s}
+.gift:nth-child(2){animation-delay:.3s}.gift:nth-child(3){animation-delay:.6s}.gift:nth-child(4){animation-delay:.9s}
 .gift span{font-size:44px;line-height:1}
 @keyframes wob{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-4px)}}
 .polas{position:relative;width:min(92vw,560px);height:340px}
 .pol{position:absolute;width:150px;background:#fff;padding:8px 8px 22px;box-shadow:0 6px 16px var(--shadow);color:#7a2548;font:italic 600 11px 'Playfair Display',serif}
-.pol svg,.pol img{width:100%;height:100px;object-fit:cover;display:block}
+.pol svg,.pol img,.pol video{width:100%;height:100px;object-fit:cover;display:block}
+.pol video{background:#000;cursor:pointer}
+.mini{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:6;padding:8px 16px;font-size:15px;border-radius:12px}
+#plist{display:none;flex-direction:column;gap:8px;width:min(90vw,340px)}
+.trk{font:700 16px 'Fredoka',sans-serif;border:0;border-radius:12px;padding:10px 14px;background:var(--card);color:var(--ink);box-shadow:0 3px 10px var(--shadow);cursor:pointer;text-align:left}
+.trk.cur{background:#ff6f9f;color:#fff}
+#heartWrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;padding:30px 36px}
+.bigheart{width:min(62vw,260px);height:auto;cursor:pointer;animation:beat2 1.3s ease-in-out infinite;filter:drop-shadow(0 10px 24px rgba(224,36,94,.45))}
+@keyframes beat2{0%,100%{transform:scale(1)}15%{transform:scale(1.1)}30%{transform:scale(1)}45%{transform:scale(1.07)}}
+.spk{position:absolute;font-size:26px;animation:tw 1.8s ease-in-out infinite}
+@keyframes tw{0%,100%{transform:scale(.6) rotate(0);opacity:.4}50%{transform:scale(1.15) rotate(20deg);opacity:1}}
+.tapme{font:700 18px 'Fredoka',sans-serif;animation:tp 1.6s ease-in-out infinite}
+@keyframes tp{50%{opacity:.45;transform:translateY(3px)}}
+#memAfter{display:none;flex-direction:column;align-items:center;gap:18px;width:100%}
+#polas{height:auto;display:flex;flex-wrap:wrap;gap:20px 14px;justify-content:center;width:min(94vw,680px)}
+#polas .pol{position:relative;left:auto;top:auto;width:min(43vw,210px);padding:8px 8px 24px;font-size:14px;cursor:zoom-in}
+#polas .pol svg,#polas .pol img{height:min(31vw,140px)}
+.pol.solo{position:relative;left:auto;top:auto;width:min(86vw,320px);margin:0 auto;padding:12px 12px 30px;transform:none;font-size:14px}
+.pol.solo video,.pol.solo svg,.pol.solo img{height:min(56vw,220px)}
 .paper{background:#fff;color:#2a1a20;border-radius:14px;max-width:640px;padding:24px 22px;text-align:left;box-shadow:0 10px 30px var(--shadow);position:relative;z-index:1;font:italic 600 15px/1.8 'Playfair Display',Georgia,serif}
 .paper .to{font-size:26px;display:block;margin-bottom:6px}
 .paper .sig{display:block;text-align:right;font-size:22px;margin-top:8px}
@@ -52,13 +70,54 @@ h1{font-size:clamp(26px,7vw,40px);margin:0}
 #qrbox{background:#fff;padding:16px;border-radius:16px;box-shadow:0 8px 24px var(--shadow);display:inline-block}
 #qrbox img,#qrbox canvas{display:block}
 small{opacity:.8;max-width:320px}
+
+.glass{background:rgba(120,50,190,.25);border:1px solid rgba(199,125,255,.5);border-radius:22px;padding:28px 34px;backdrop-filter:blur(6px);box-shadow:0 0 30px rgba(199,125,255,.35);display:flex;flex-direction:column;align-items:center;gap:18px;max-width:90vw}
+html:not(.galaxy) .glass{background:rgba(255,255,255,.6);border-color:#ff9db9;box-shadow:0 8px 24px var(--shadow)}
+#holdHeart{width:130px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;transition:transform .2s}
+#holdHeart.hold{transform:scale(1.1)}
+#holdHeart svg{width:100%;display:block;overflow:visible}
+#hpBase{fill:none;stroke:#b48cff;stroke-width:3;opacity:.7}
+#hpProg{fill:#ff4fa0;fill-opacity:0;stroke:#ff7ac8;stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 8px #ff4fa0)}
+#chargeTxt{font:700 13px 'Fredoka',sans-serif;letter-spacing:.25em;opacity:.85}
+/* ---- galaxy theme (CFG.theme = "galaxy") ---- */
+#galaxy{display:none;position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;transition:opacity .8s}
+html.galaxy #galaxy{display:block}
+html.galaxy[data-scr="s-ask"] #galaxy,html.galaxy[data-scr="s-intro"] #galaxy{opacity:1}
+html.galaxy[class]{--bg:#09030f;--ink:#f3e3ff;--card:rgba(48,18,88,.6);--shadow:rgba(199,125,255,.55)}
+html.galaxy body{background:radial-gradient(ellipse at 50% 95%,#2a0b4d 0,#09030f 62%) fixed}
+html.galaxy .scr{z-index:1}
+html.galaxy #fx{z-index:2}
+html.galaxy h1,html.galaxy .tapme{text-shadow:0 0 10px #c77dff,0 0 26px #8a2be2}
+html.galaxy small{color:#e8c8ff}
+html.galaxy .btn{box-shadow:0 0 14px var(--shadow),0 0 32px rgba(138,43,226,.4)}
+html.galaxy .go{background:#9b3dff}
+html.galaxy .gift{background:rgba(70,25,120,.55);color:#f6e6ff;border:1px solid #c77dff;box-shadow:0 0 18px rgba(199,125,255,.55)}
+html.galaxy .trk{border:1px solid #8a4bd6}
+html.galaxy .paper{background:rgba(28,10,55,.84);color:#f3e3ff;border:1px solid #c77dff;box-shadow:0 0 26px rgba(199,125,255,.5)}
+html.galaxy .pol{box-shadow:0 0 18px rgba(199,125,255,.6)}
 </style>
 </head>
 <body>
+<canvas id="galaxy"></canvas>
 <div id="fx"></div>
+<button class="btn playb mini" id="fab" style="background:#4fbf86">▶ Play</button>
 
 <!-- 1. Question -->
-<section class="scr on" id="s-ask">
+<!-- 0. Intro: press and hold the heart ("charging love") -->
+<section class="scr on" id="s-intro">
+  <div class="glass">
+    <h1 class="script" id="introTitle" style="font-size:clamp(28px,8vw,44px)"></h1>
+    <div id="holdHeart" role="button" aria-label="Hold the heart">
+      <svg viewBox="0 0 120 110">
+        <path id="hpBase" d="M60 100 C12 66 4 34 26 18 C42 7 56 14 60 28 C64 14 78 7 94 18 C116 34 108 66 60 100Z"/>
+        <path id="hpProg" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" d="M60 100 C12 66 4 34 26 18 C42 7 56 14 60 28 C64 14 78 7 94 18 C116 34 108 66 60 100Z"/>
+      </svg>
+    </div>
+    <div id="chargeTxt"></div>
+  </div>
+</section>
+
+<section class="scr" id="s-ask">
   <div class="cat-slot" data-mood="happy"></div>
   <h1 id="q"></h1>
   <div class="row">
@@ -75,6 +134,7 @@ small{opacity:.8;max-width:320px}
     <button class="gift" data-go="s-mem"><span>🎁</span>GIFT 1</button>
     <button class="gift" data-go="s-music"><span>🎁</span>GIFT 2</button>
     <button class="gift" data-go="s-letter"><span>🎁</span>GIFT 3</button>
+    <button class="gift" id="gift4" data-go="s-ask" style="display:none;background:#ff8fb3"><span>💝</span>GIFT 4</button>
   </div>
 </section>
 
@@ -87,18 +147,43 @@ small{opacity:.8;max-width:320px}
 
 <!-- Gift 2: memories -->
 <section class="scr" id="s-mem">
-  <div class="polas" id="polas"></div>
-  <h1 class="script" style="font-size:30px">Captured memories</h1>
-  <button class="btn go" data-go="s-yes">Go back</button>
+  <div id="heartWrap">
+    <span class="spk" style="left:2%;top:8%">✨</span><span class="spk" style="right:4%;top:2%;animation-delay:.5s">💗</span>
+    <span class="spk" style="left:6%;bottom:14%;animation-delay:1s">💗</span><span class="spk" style="right:2%;bottom:10%;animation-delay:.3s">✨</span>
+    <svg id="bigHeart" class="bigheart" viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg" role="button" aria-label="Open the heart">
+      <defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb0cc"/><stop offset=".55" stop-color="#ff5c8d"/><stop offset="1" stop-color="#d81b60"/></linearGradient></defs>
+      <path d="M100 170 C20 112 0 62 38 28 C66 4 94 22 100 48 C106 22 134 4 162 28 C200 62 180 112 100 170Z" fill="url(#hg)" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+      <ellipse cx="62" cy="52" rx="16" ry="9" fill="#fff" opacity=".55" transform="rotate(-35 62 52)"/>
+      <circle cx="84" cy="36" r="4" fill="#fff" opacity=".6"/>
+    </svg>
+    <div class="tapme">tap the heart ♥</div>
+  </div>
+  <div id="memAfter">
+    <div class="polas" id="polas"></div>
+    <h1 class="script" style="font-size:30px">Captured memories</h1>
+    <small>tap a photo to enlarge</small>
+    <button class="btn go" data-go="s-yes">Go back</button>
+  </div>
 </section>
 
 <!-- Gift 2: music -->
 <section class="scr" id="s-music">
   <div class="disc" id="disc">♥</div>
   <h1 id="sTxt"></h1>
+  <div id="plist"></div>
   <a class="btn" id="songLink" target="_blank" rel="noopener" style="display:none;background:#1db954;text-decoration:none">🎵 Open our song</a>
-  <button class="btn" id="playBtn" style="background:#4fbf86">▶ Play</button>
+  <button class="btn playb" id="playBtn" style="background:#4fbf86">▶ Play</button>
   <button class="btn go" data-go="s-yes">Go back</button>
+</section>
+
+<!-- Final: shown when YES is pressed after GIFT 4 -->
+<section class="scr" id="s-final">
+  <h1 class="script" style="font-size:30px">Captured memories ♥</h1>
+  <div class="polas" id="polas2"></div>
+  <div class="disc" style="width:110px;height:110px;font-size:26px">♥</div>
+  <div id="sTxt2" style="font-size:20px;font-weight:700"></div>
+  <button class="btn playb" style="background:#4fbf86">▶ Play</button>
+  <button class="btn go" onclick="location.reload()">Start over</button>
 </section>
 
 <!-- QR generator (open this page's link + #qr) -->
@@ -111,6 +196,9 @@ small{opacity:.8;max-width:320px}
 <script>
 /* ====== EDIT HERE ====== */
 const CFG = {
+  introTitle: "Happy Anniversary", /* text on the first glass card */
+  introHint: "HOLD THE HEART",
+  theme: "galaxy", /* "galaxy" = dark neon galaxy look like the reference clip, "pink" = the original pink look */
   question: "Do you love me? ♥",
   yesTitle: "I knew you’d say yes ♥",
   noTexts: ["NO", "Are you sure?", "Think again!", "Pretty please?", "Nope, can’t click me!"],
@@ -122,9 +210,18 @@ const CFG = {
   ],
   signature: "Forever yours",
   songTitle: "Our little song ♥",
-  songUrl: "", /* paste a Spotify / YouTube / any music link here, e.g. "https://open.spotify.com/track/..." */
+  songUrl: "https://www.youtube.com/watch?v=QZ9TBBYKH7E", /* paste a Spotify / YouTube / any music link here, e.g. "https://open.spotify.com/track/..." */
+  songs: [ /* GIFT 2: up to 3 more songs (YouTube link or .mp3 link). Leave url empty to hide a slot */
+    {title: "Song 2", url: ""},
+    {title: "Song 3", url: ""},
+    {title: "Song 4", url: ""}
+  ],
+  song4Title: "Our song ♥",
+  song4Url: "", /* song for the GIFT 4 round (first page again + last page): YouTube link or .mp3 link. Empty = built-in music-box melody */
+  song4Audio: "", /* optional: data:audio/mpeg;base64,... */
   audio: "", /* optional: your own song as data:audio/mpeg;base64,... (empty = built-in music-box melody) */
   captions: ["memories with you", "us, in frames", "my favorite day", "always you", "us again"],
+  videos: [], /* final page only (after GIFT 4 + YES): ONE video file name, e.g. ["v1.mp4"] (upload it next to index.html). Empty = placeholder frame */
   photos: [] /* optional: data:image/jpeg;base64,... strings to replace the placeholders */
 };
 /* ======================= */
@@ -148,22 +245,113 @@ function catSVG(mood) {
 }
 
 function show(id) {
-  if (id !== 's-music') stopMusic();
+  $('#fab').style.display = id === 's-qr' ? 'none' : '';
+  document.documentElement.dataset.scr = id;
   $$('.scr').forEach(s => s.classList.toggle('on', s.id === id));
+  $$('video').forEach(v => { if (v.closest('.scr').id === id) v.play().catch(() => {}); else v.pause(); });
+  if (id === 's-mem') resetMem();
   window.scrollTo(0, 0);
 }
 
+function resetMem() {
+  $('#heartWrap').style.display = 'flex';
+  $('#memAfter').style.display = 'none';
+}
+function revealMem() {
+  const hw = $('#heartWrap'), hr = $('#bigHeart').getBoundingClientRect();
+  const hx = hr.left + hr.width / 2, hy = hr.top + hr.height / 2;
+  hw.style.display = 'none';
+  $('#memAfter').style.display = 'flex';
+  burst();
+  $$('#polas .pol').forEach((p, i) => {
+    if (!p.animate) return;
+    const r = p.getBoundingClientRect(), rot = +p.dataset.r || 0;
+    p.animate([
+      {transform: `translate(${hx - (r.left + r.width / 2)}px,${hy - (r.top + r.height / 2)}px) scale(.08) rotate(0deg)`, opacity: 0},
+      {transform: `rotate(${rot}deg)`, opacity: 1}
+    ], {duration: 800, delay: i * 140, easing: 'cubic-bezier(.2,.9,.3,1.15)', fill: 'backwards'});
+  });
+}
+
+function initGalaxy() {
+  const cv = $('#galaxy'), g = cv.getContext && cv.getContext('2d');
+  if (!g) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let W, H;
+  const resize = () => { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  resize(); addEventListener('resize', resize);
+  const R0 = Math.random;
+  const gal = Array.from({length: 1500}, () => { const r = Math.pow(R0(), .6); return {r, a: r * 5 + Math.floor(R0() * 3) * 2.094 + (R0() - .5) * .5, h: 285 + R0() * 55, s: .6 + R0() * 1.4}; });
+  const heart = Array.from({length: 700}, () => {
+    const t = R0() * 6.283, k = R0() < .55 ? 1 : Math.sqrt(R0()) * .92;
+    return {x: 16 * Math.pow(Math.sin(t), 3) * k, y: -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * k, p: R0() * 6.283, j: R0() - .5};
+  });
+  const stars = Array.from({length: 110}, () => ({x: R0(), y: R0(), p: R0() * 6.28}));
+  const frame = ms => {
+    const t = ms / 1000, cx = W / 2, cy = H * .72, R = Math.min(W * .48, 330);
+    g.clearRect(0, 0, W, H);
+    g.globalCompositeOperation = 'lighter';
+    stars.forEach(p => { g.fillStyle = `rgba(230,200,255,${.15 + .35 * Math.abs(Math.sin(t + p.p))})`; g.fillRect(p.x * W, p.y * H * .85, 1.5, 1.5); });
+    gal.forEach(p => {
+      const a = p.a + t * (.35 - p.r * .25);
+      g.fillStyle = `hsla(${p.h},90%,${60 + (1 - p.r) * 25}%,${.35 + (1 - p.r) * .5})`;
+      g.fillRect(cx + Math.cos(a) * p.r * R, cy + Math.sin(a) * p.r * R * .32, p.s, p.s);
+    });
+    const gr = g.createRadialGradient(cx, cy, 0, cx, cy, 36);
+    gr.addColorStop(0, 'rgba(255,205,255,.9)'); gr.addColorStop(.4, 'rgba(200,90,255,.35)'); gr.addColorStop(1, 'rgba(120,40,200,0)');
+    g.fillStyle = gr; g.beginPath(); g.ellipse(cx, cy, 36, 13, 0, 0, 6.283); g.fill();
+    const hs = Math.min(W, H) * .011 * 1.9 * (1 + .04 * Math.sin(t * 2.2)), hy = cy - H * .34;
+    heart.forEach(p => {
+      const tw = .5 + .5 * Math.sin(t * 2 + p.p);
+      g.fillStyle = `hsla(${315 + p.j * 20},100%,${70 + tw * 15}%,${.35 + tw * .55})`;
+      g.fillRect(cx + p.x * hs + Math.sin(t + p.p) * .6, hy + p.y * hs + Math.cos(t * 1.3 + p.p) * .6, 1.8, 1.8);
+    });
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
+
+function initIntro() {
+  const hh = $('#holdHeart'), pr = $('#hpProg'), tx = $('#chargeTxt');
+  $('#introTitle').textContent = CFG.introTitle;
+  tx.textContent = CFG.introHint;
+  let start = 0, raf = 0, full = false, gone = false, timer = 0;
+  const go = () => { if (gone) return; gone = true; clearTimeout(timer); burst(); autoPlay(); show('s-ask'); };
+  const step = now => {
+    const p = Math.min((now - start) / 1600, 1);
+    pr.style.strokeDashoffset = 100 - p * 100;
+    pr.style.fillOpacity = p * .55;
+    if (p >= 1) { full = true; tx.textContent = 'LOVE CHARGED ♥'; timer = setTimeout(go, 1200); return; }
+    tx.textContent = 'CHARGING LOVE... ' + Math.round(p * 100) + '%';
+    raf = requestAnimationFrame(step);
+  };
+  const down = e => { e.preventDefault(); if (gone || full) return; start = performance.now(); hh.classList.add('hold'); raf = requestAnimationFrame(step); };
+  const up = () => {
+    if (full) { go(); return; }
+    cancelAnimationFrame(raf); hh.classList.remove('hold');
+    pr.style.strokeDashoffset = 100; pr.style.fillOpacity = 0; tx.textContent = CFG.introHint;
+  };
+  hh.addEventListener('pointerdown', down);
+  ['pointerup', 'pointerleave', 'pointercancel', 'touchend'].forEach(ev => hh.addEventListener(ev, up));
+  hh.addEventListener('contextmenu', e => e.preventDefault());
+}
+
 function init() {
+  initIntro();
+  if (CFG.theme === 'galaxy') { document.documentElement.classList.add('galaxy'); initGalaxy(); }
+  document.documentElement.dataset.scr = 's-intro';
   $$('.cat-slot').forEach(el => el.innerHTML = catSVG(el.dataset.mood));
   $('#q').textContent = CFG.question;
   $('#yesTitle').textContent = CFG.yesTitle;
   $('#sTxt').textContent = CFG.songTitle;
+  buildPlaylist();
+  $('#sTxt2').textContent = CFG.song4Title;
   if (CFG.songUrl && !ytId(CFG.songUrl) && !audioSrc()) {
     const a = $('#songLink');
     a.href = CFG.songUrl;
     a.style.display = '';
     a.onclick = () => $('#disc').classList.add('spin');
-    $('#playBtn').style.display = 'none';
+    $$('.playb').forEach(b => b.style.display = 'none');
   }
   $('#lTo').textContent = CFG.letterTo;
   $('#lBody').innerHTML = CFG.letter.map(p => `<p style="margin:0 0 10px">${p}</p>`).join('');
@@ -174,20 +362,72 @@ function init() {
     `<span class="lip" style="left:${Math.random()*90}%;top:${Math.random()*90}%;transform:rotate(${Math.random()*80-40}deg)">💋</span>`).join('');
 
   // polaroids
-  const spots = [[2,2,-8],[34,0,3],[62,4,7],[0,48,5],[58,50,-5]];
+  const spots = [[0,0,-3],[0,0,2],[0,0,-2],[0,0,3],[0,0,-2]];
   const ph = `<svg viewBox="0 0 150 100"><rect width="150" height="100" fill="#bfe3f7"/><ellipse cx="45" cy="30" rx="16" ry="8" fill="#fff"/><path d="M0 100 V65 Q40 40 80 62 T150 55 V100Z" fill="#6aa34a"/></svg>`;
-  $('#polas').innerHTML = spots.map(([x, y, r], i) => {
+  const polHTML = spots.map(([x, y, r], i) => {
     const img = CFG.photos[i] ? `<img src="${CFG.photos[i]}" alt="">` : ph;
-    return `<div class="pol" style="left:${x}%;top:${y}%;transform:rotate(${r}deg)">${img}<div style="margin-top:6px">${CFG.captions[i] || ''}</div></div>`;
+    return `<div class="pol" data-r="${r}" style="left:${x}%;top:${y}%;transform:rotate(${r}deg)">${img}<div style="margin-top:6px">${CFG.captions[i] || ''}</div></div>`;
   }).join('');
+  $('#polas').innerHTML = polHTML;
+  $('#polas2').innerHTML = polHTML;
+  { // final page only: ONE frame: video if set, else photo, else a placeholder with a play icon
+    const media = CFG.videos[0]
+      ? `<video src="${CFG.videos[0]}" muted loop playsinline preload="metadata" onclick="this.paused?this.play():this.pause()"></video>`
+      : CFG.photos[0]
+        ? `<img src="${CFG.photos[0]}" alt="">`
+        : ph.replace('</svg>', '<circle cx="75" cy="50" r="18" fill="rgba(0,0,0,.35)"/><path d="M69 40 L69 60 L86 50Z" fill="#fff"/></svg>');
+    const solo = `<div class="pol solo">${media}<div style="margin-top:8px">${CFG.captions[0] || ''}</div></div>`;
+    $('#polas2').innerHTML = solo; $('#polas2').style.height = 'auto';
+  }
+
+  // tap a photo to see it big
+  $('#polas').addEventListener('click', e => {
+    const m = e.target.closest('img,svg');
+    if (!m) return;
+    const ov = document.createElement('div');
+    ov.style.cssText = 'position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out';
+    const c = m.cloneNode(true);
+    c.removeAttribute('style');
+    c.style.cssText = 'width:min(96vw,720px);height:auto;max-height:90vh;object-fit:contain;border-radius:10px;background:#fff';
+    ov.appendChild(c);
+    ov.onclick = () => ov.remove();
+    document.body.appendChild(ov);
+  });
 
   // navigation
-  $('#yesBtn').onclick = () => { show('s-yes'); burst(); };
-  $('#playBtn').onclick = toggleMusic;
+  $('#bigHeart').addEventListener('click', revealMem);
+  let round2 = false;
+  $('#yesBtn').onclick = () => {
+    if (round2) { show('s-final'); burst(); autoPlay(); }
+    else { show('s-yes'); burst(); }
+  };
+  $$('.playb').forEach(b => b.onclick = toggleMusic);
+  document.addEventListener('click', e => {
+    if (e.target.closest('.playb') || location.hash === '#qr') return;
+    autoPlay();
+  }, true);
+  const opened = new Set();
   $$('[data-go]').forEach(b => b.onclick = () => {
+    if (b.id === 'gift4') { // back to the very first page, fresh start (round 2)
+      round2 = true;
+      stopMusic(); audioEl = null;
+      TRACK = {url: CFG.song4Url, audio: CFG.song4Audio};
+      if (!userPaused) startMusic();
+      tries = 0; scale = 1; base = null;
+      yes.style.transform = '';
+      no.style.cssText = '';
+      no.textContent = CFG.noTexts[0];
+      $$('#s-ask [data-sp]').forEach(e => e.remove());
+      show('s-ask'); burst();
+      return;
+    }
     show(b.dataset.go);
     burst();
-    if (b.dataset.go === 's-music') autoPlay();
+    if (b.dataset.go === 's-music' || b.dataset.go === 's-mem') autoPlay();
+    if (['s-mem', 's-music', 's-letter'].includes(b.dataset.go)) {
+      opened.add(b.dataset.go);
+      if (opened.size === 3) $('#gift4').style.display = '';
+    }
   });
 
   // NO button runs away
@@ -197,6 +437,7 @@ function init() {
     if (!base) {
       base = yes.getBoundingClientRect();
       const sp = document.createElement('span');
+      sp.dataset.sp = '1';
       sp.style.cssText = `display:inline-block;width:${no.offsetWidth}px;height:${no.offsetHeight}px`;
       no.after(sp);
     }
@@ -235,8 +476,14 @@ function init() {
 
 /* ---- music ---- */
 const MEL = [523.25,659.25,783.99,659.25,698.46,880,698.46,587.33,659.25,783.99,1046.5,783.99,698.46,659.25,587.33,523.25];
+const MELS = [
+  {n: MEL, t: 420},
+  {n: [329.63,392,440,392,329.63,293.66,261.63,293.66,329.63,392,329.63,293.66,261.63,246.94,261.63,0], t: 520},
+  {n: [523.25,659.25,783.99,698.46,659.25,587.33,523.25,659.25,783.99,880,783.99,659.25], t: 360}
+];
 let actx, timer, audioEl, playing = false;
 function tone(f) {
+  if (!f) return;
   const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
   o.type = 'triangle'; o.frequency.value = f;
   g.gain.setValueAtTime(.0001, t);
@@ -246,7 +493,7 @@ function tone(f) {
 }
 function startMusic() {
   try {
-    const id = ytId(CFG.songUrl), src = audioSrc();
+    const id = ytId(TRACK.url), src = audioSrc();
     if (id && !src) {
       yt = document.createElement('iframe');
       yt.allow = 'autoplay';
@@ -259,9 +506,10 @@ function startMusic() {
     } else {
       actx = actx || new (window.AudioContext || window.webkitAudioContext)();
       actx.resume();
+      const m = MELS[TRACK.mel || 0] || MELS[0];
       let i = 0;
-      tone(MEL[i++]);
-      timer = setInterval(() => tone(MEL[i++ % MEL.length]), 420);
+      tone(m.n[i++]);
+      timer = setInterval(() => tone(m.n[i++ % m.n.length]), m.t);
     }
     playing = true;
   } catch (e) { playing = false; }
@@ -274,25 +522,65 @@ function stopMusic() {
   playing = false;
   syncMusicUI();
 }
-function toggleMusic() { playing ? stopMusic() : startMusic(); }
+function isPlayable(t) { return !!(t.audio || t.mel !== undefined || ytId(t.url) || /\.(mp3|m4a|ogg|wav)(\?|$)/i.test(t.url || '')); }
+let curTrack = 0;
+function playlist() {
+  const names = ['Music box', 'Lullaby', 'Sweet waltz'];
+  const list = [{title: CFG.songTitle, url: CFG.songUrl, audio: CFG.audio}];
+  for (let i = 0; i < 3; i++) {
+    const x = (CFG.songs || [])[i] || {};
+    if (x.url || x.audio) list.push(x);
+    else list.push({title: (x.title && !/^Song \d$/.test(x.title)) ? x.title : names[i], url: '', audio: '', mel: i});
+  }
+  return list;
+}
+function buildPlaylist() {
+  const list = playlist(), box = $('#plist');
+  box.innerHTML = '';
+  box.style.display = 'flex';
+  list.forEach((t, i) => {
+    const b = document.createElement('button');
+    b.className = 'trk' + (i === curTrack ? ' cur' : '');
+    b.textContent = (i + 1) + '. ' + (t.title || 'Song ' + (i + 1));
+    b.onclick = () => selectTrack(i);
+    box.appendChild(b);
+  });
+}
+function selectTrack(i) {
+  const t = playlist()[i];
+  if (!t) return;
+  if (!isPlayable(t)) { window.open(t.url, '_blank', 'noopener'); return; } // e.g. Spotify: cannot play inside the page
+  curTrack = i;
+  stopMusic(); audioEl = null;
+  TRACK = {url: t.url, audio: t.audio, mel: t.mel};
+  userPaused = false;
+  startMusic();
+  $('#sTxt').textContent = t.title || '';
+  buildPlaylist();
+}
+function toggleMusic() {
+  if (playing) { userPaused = true; stopMusic(); }
+  else { userPaused = false; startMusic(); }
+}
 function syncMusicUI() {
-  const d = $('#disc'), b = $('#playBtn');
-  if (d) d.classList.toggle('spin', playing);
-  if (b) b.textContent = playing ? '❚❚ Pause' : '▶ Play';
+  $$('.disc').forEach(d => d.classList.toggle('spin', playing));
+  $$('.playb').forEach(b => b.textContent = playing ? '❚❚ Pause' : '▶ Play');
 }
 
 let yt = null;
+let TRACK = {url: CFG.songUrl, audio: CFG.audio};
+let userPaused = false;
 function ytId(u) {
   const m = (u || '').match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/);
   return m ? m[1] : null;
 }
 function audioSrc() {
-  if (CFG.audio) return CFG.audio;
-  return /\.(mp3|m4a|ogg|wav)(\?|$)/i.test(CFG.songUrl || '') ? CFG.songUrl : '';
+  if (TRACK.audio) return TRACK.audio;
+  return /\.(mp3|m4a|ogg|wav)(\?|$)/i.test(TRACK.url || '') ? TRACK.url : '';
 }
 function autoPlay() {
-  if (playing) return;
-  if (CFG.songUrl && !ytId(CFG.songUrl) && !audioSrc()) return; // unsupported link: use the button
+  if (playing || userPaused) return;
+  if (TRACK.url && !ytId(TRACK.url) && !audioSrc()) return; // unsupported link: use the button
   startMusic();
 }
 
