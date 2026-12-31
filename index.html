@@ -66,7 +66,6 @@ h1{font-size:clamp(26px,7vw,40px);margin:0}
 .paper{background:#fff;color:#2a1a20;border-radius:14px;max-width:640px;padding:24px 22px;text-align:left;box-shadow:0 10px 30px var(--shadow);position:relative;z-index:1;font:italic 600 15px/1.8 'Playfair Display',Georgia,serif}
 .paper .to{font-size:26px;display:block;margin-bottom:6px}
 .paper .sig{display:block;text-align:right;font-size:22px;margin-top:8px}
-.lip{position:absolute;font-size:46px;opacity:.85;pointer-events:none}
 #qrbox{background:#fff;padding:16px;border-radius:16px;box-shadow:0 8px 24px var(--shadow);display:inline-block}
 #qrbox img,#qrbox canvas{display:block}
 small{opacity:.8;max-width:320px}
@@ -144,7 +143,6 @@ html:not(.r2) #s-ask #q{display:none}
 
 <!-- Gift 1: letter -->
 <section class="scr" id="s-letter">
-  <div id="lips"></div>
   <div class="paper"><span class="to" id="lTo"></span><div id="lBody"></div><span class="sig" id="lSig"></span></div>
   <button class="btn go" data-go="s-yes" style="position:relative;z-index:1">Go back</button>
 </section>
@@ -182,7 +180,7 @@ html:not(.r2) #s-ask #q{display:none}
 
 <!-- Final: shown when YES is pressed after GIFT 4 -->
 <section class="scr" id="s-final">
-  <h1 class="script" style="font-size:30px">Captured memories ♥</h1>
+  <h1 class="script" style="font-size:30px"> memories ♥</h1>
   <div class="polas" id="polas2"></div>
   <div class="disc" style="width:110px;height:110px;font-size:26px">♥</div>
   <div id="sTxt2" style="font-size:20px;font-weight:700"></div>
@@ -208,25 +206,25 @@ const CFG = {
   noTexts: ["NO", "Are you sure?", "Think again!", "Pretty please?", "Nope, can’t click me!"],
   letterTo: "Dear NUMNIM💖",
   letter: [
-    "Today is all about you, and I just want you to know how grateful I am to have you in my life. From the moment you came into my world, everything felt warmer, kinder, and more meaningful.",
-    "Being with you feels like home. In the quiet moments and the loud ones, in laughter and in silence, I find comfort in you.",
-    "And no matter what life brings our way, I know one thing will always stay the same: the way my heart feels when I’m with you. You are not just part of my life… you are the best part of it."
+    "ตั้งแต่วันที่ที่รักเข้ามาในชีวิตเค้าหลาย ๆ อย่างก็เปลี่ยนไปในทางที่ดีขึ้นนะ จากวันที่ธรรมดา ๆ ก็กลายเป็นวันที่มีเรื่องให้ยิ้มมากขึ้น ที่รักทำให้เค้ารู้สึกว่าการมีใครสักคนอยู่ข้าง ๆ มันดีแค่ไหน ไม่ว่าจะเป็นช่วงเวลาที่เราหัวเราะด้วยกัน หรือแม้แต่วันที่ต่างคนต่างเงียบ แค่รู้ว่ายังมีที่รักอยู่ตรงนี้ เค้าก็รู้สึกดีแล้วการมีที่รักทำให้เค้ามีความสุข",
+    "เค้าอยากขอบคุณที่รัก ขอบคุณที่เข้ามาในชีวิตเค้า ขอบคุณที่คอยอยู่ข้าง ๆ กัน ขอบคุณสำหรับความรัก ความใส่ใจ และทุกช่วงเวลาที่เราได้ใช้ร่วมกัน ขอบคุณที่ที่รักเข้าใจเค้าเเละเค้าก็อยากขอโทษในหลาย ๆ เรื่องที่เค้าเคยทำให้ที่รักเสียใจ ไม่ว่าจะเป็นคำพูดหรือการกระทำบางอย่างที่ทำให้ที่รักน้อยใจ บางครั้งเค้าอาจจะไม่ใช่แฟนที่ดีในทุกเรื่อง อาจไม่เข้าใจที่รัก อาจมีหลายอย่างที่ยังทำได้ไม่ดีพอ แต่เค้าอยากให้ที่รักรู้ไว้นะว่าเค้าไม่เคยคิดที่จะมองข้ามความรู้สึกของที่รักเลยเเละไม่ได้ตั้งใจทำให้ที่รักโกรธหรือน้อยใจเค้าอาจไม่ได้เป็นคนที่เก่ง ไม่ได้ทำทุกอย่างได้ถูกใจที่รักเสมอไป แต่เค้ารักที่รักจริง ๆ นะ และอยากมีที่รักอยู่ในชีวิตไปนาน ๆ อยากดูแลที่รักในวันที่เหนื่อยคอยเป็นกำลังใจ อยากเห็นที่รักมีความสุข และอยากเป็นคนที่ที่รักรู้สึกสบายใจเวลาที่อยู่ด้วย",
+    "เค้าไม่รู้หรอกว่าข้างหน้าจะมีเรื่องอะไรเกิดขึ้นบ้าง เราอาจมีวันที่เข้าใจกันและวันที่ไม่เข้าใจกัน อาจมีบางครั้งที่ทำให้กันเสียใจ แต่เค้าก็ยังอยากจับมือที่รักและค่อย ๆ ผ่านเรื่องต่าง ๆ ไปด้วยกันนะ อยากให้ที่รักเป็นคนที่อยู่ในทุก ๆ ช่วงเวลาของชีวิตเค้าขอให้เรายังมีกันแบบนี้ไปเรื่อย ๆ นะ มีอะไรก็ค่อย ๆ ปรับเข้าหากัน เรียนรู้กันไป เติบโตไปด้วยกัน เค้าจะพยายามพัฒนาตังเองให้ดีขึ้นอยากให้ที่รักรู้สึกโชคดีที่มีเค้าเป็นเเฟนเพราะเค้าโชคดีเเล้วที่มีที่รักเป็นเเฟน"
   ],
-  signature: "Forever yours",
+  signature: "BESTKUNG",
   songTitle: "จะรักจนนิรันดร์ ♥",
-  songUrl: "https://www.youtube.com/watch?v=ZwsJQYUNzFE",
-  songStart: 0,
+  songUrl: "https://www.youtube.com/watch?v=ZwsJQYUNzFE,start",
+  songStart: 36,
   songs: [
-    {title: "ชีวิตคืออะไร", url: "https://www.youtube.com/watch?v=CViaEbGKVqw", start: 0},
-    {title: "BIRDS OF A FEATHER", url: "https://www.youtube.com/watch?v=V9PVRfjEBTI", start: 0},
-    {title: "รักรักรักรักรักรักรัก", url: "https://www.youtube.com/watch?v=vsOP2UTZakQ", start: 0}
+    {title: "ชีวิตคืออะไร", url: "https://www.youtube.com/watch?v=CViaEbGKVqw", start: 30},
+    {title: "BIRDS OF A FEATHER", url: "https://www.youtube.com/watch?v=V9PVRfjEBTI", start: 30},
+    {title: "รักรักรักรักรักรักรัก", url: "https://www.youtube.com/watch?v=vsOP2UTZakQ", start: 30}
   ],
   song4Title: "BEST💖NUMNIM ",
   song4Url: "https://www.youtube.com/watch?v=hZmoMyFXDoI",
-  song4Start: 0,
+  song4Start: 34,
   song4Audio: "",
   audio: "",
-  captions: ["memories with you", "us, in frames", "my favorite day", "always you", "us again"],
+  captions: ["my favorite day", "The First Bouquet of Flowers", "my favorite day", "always you", "memories with you"],
   videos: ["456.mp4"],
   photos: ["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg"]
 };
@@ -366,9 +364,6 @@ function init() {
   $('#lTo').textContent = CFG.letterTo;
   $('#lBody').innerHTML = CFG.letter.map(p => `<p style="margin:0 0 10px">${p}</p>`).join('');
   $('#lSig').textContent = CFG.signature;
-
-  $('#lips').innerHTML = Array.from({length: 10}, () =>
-    `<span class="lip" style="left:${Math.random()*90}%;top:${Math.random()*90}%;transform:rotate(${Math.random()*80-40}deg)">💋</span>`).join('');
 
   const spots = [[0,0,-3],[0,0,2],[0,0,-2],[0,0,3],[0,0,-2]];
   const ph = `<svg viewBox="0 0 150 100"><rect width="150" height="100" fill="#bfe3f7"/><ellipse cx="45" cy="30" rx="16" ry="8" fill="#fff"/><path d="M0 100 V65 Q40 40 80 62 T150 55 V100Z" fill="#6aa34a"/></svg>`;
